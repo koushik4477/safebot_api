@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotional Support Companion</title>
+    <style>
+        :root {
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: var(--line-height-normal);
+    -webkit-font-smoothing: antialiased;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 800px;
+    margin: 0 auto;
+    height: 100vh;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+}
+
+.chat-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-active) 100%);
+    color: var(--color-cream-50);
+    padding: var(--space-24);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.chat-header h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-4);
+}
+
+.chat-header p {
+    font-size: var(--font-size-sm);
+    opacity: 0.95;
+    margin: 0;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    background-color: var(--color-background);
+}
+
+.message {
+    display: flex;
+    gap: var(--space-12);
+    animation: slideIn 0.3s var(--ease-standard);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+}
+
+.message.bot .message-avatar {
+    background-color: var(--color-primary);
+    color: var(--color-cream-50);
+}
+
+.message.user .message-avatar {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.message-content {
+    max-width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.message-bubble {
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+.message.bot .message-bubble {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-bottom-left-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.message.user .message-bubble {
+    background-color: var(--color-primary);
+    color: var(--color-cream-50);
+    border-bottom-right-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.message-time {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    padding: 0 var(--space-4);
+}
+
+.message.user .message-time {
+    text-align: right;
+}
+
+.typing-indicator {
+    display: flex;
+    gap: var(--space-12);
+    align-items: center;
+    padding: var(--space-12);
+}
+
+.typing-indicator .message-avatar {
+    background-color: var(--color-primary);
+    color: var(--color-cream-50);
+}
+
+.typing-dots {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-12) var(--space-16);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    border-bottom-left-radius: var(--radius-sm);
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    animation: typing 1.4s infinite;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-8px);
+    }
+}
+
+.chat-input-container {
+    padding: var(--space-20);
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.chat-input-wrapper {
+    display: flex;
+    gap: var(--space-12);
+    align-items: flex-end;
+}
+
+.chat-input {
+    flex: 1;
+    padding: var(--space-12) var(--space-16);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    resize: none;
+    min-height: 44px;
+    max-height: 120px;
+    line-height: 1.5;
+    transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+}
+
+.chat-input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.send-button {
+    padding: var(--space-12) var(--space-20);
+    background-color: var(--color-primary);
+    color: var(--color-btn-primary-text);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 44px;
+}
+
+.send-button:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.send-button:active:not(:disabled) {
+    background-color: var(--color-primary-active);
+    transform: translateY(0);
+}
+
+.send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.send-button:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.disclaimer {
+    text-align: center;
+    padding: var(--space-12) var(--space-20);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    background-color: var(--color-secondary);
+    border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 768px) {
+    .chat-container {
+        max-width: 100%;
+        border-radius: 0;
+    }
+
+    .chat-messages {
+        padding: var(--space-16);
+    }
+
+    .message-content {
+        max-width: 80%;
+    }
+
+    .chat-header h1 {
+        font-size: var(--font-size-xl);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>💙 Emotional Support Companion</h1>
+            <p>A safe space to share your feelings</p>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be inserted here -->
+        </div>
+
+        <div class="typing-indicator hidden" id="typingIndicator">
+            <div class="message-avatar">🤍</div>
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <textarea 
+                    id="chatInput" 
+                    class="chat-input" 
+                    placeholder="Type your message here..."
+                    rows="1"></textarea>
+                <button id="sendButton" class="send-button">
+                    <span>Send</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            This is an AI companion for emotional support. For professional help, please contact a mental health professional or crisis helpline.
+        </div>
+    </div>
+
+    <script>
+        // Bot response data
+        const botData = {
+            greetings: [
+                "Hi there! I'm here to listen. How are you feeling today?",
+                "Hello! I'm your support companion. Is everything okay? I'm here if you need to talk.",
+                "Hey! I'm here for you. How are things going?"
+            ],
+            empathetic_acknowledgments: [
+                "I hear you. That sounds really challenging.",
+                "Thank you for sharing that with me. Your feelings are completely valid.",
+                "That must be really tough. I'm here to listen.",
+                "I can understand why you'd feel that way.",
+                "It takes courage to talk about these things. I appreciate you opening up."
+            ],
+            follow_up_questions: [
+                "Would you like to tell me more about what's on your mind?",
+                "How long have you been feeling this way?",
+                "Is there anything specific that triggered these feelings?",
+                "What would help you feel better right now?",
+                "Have you been able to talk to anyone else about this?"
+            ],
+            supportive_statements: [
+                "Remember, it's okay to not be okay. Everyone has difficult moments.",
+                "You're doing the best you can, and that's enough.",
+                "Taking time to process your emotions is important and healthy.",
+                "You don't have to go through this alone.",
+                "Your feelings matter, and you matter."
+            ],
+            coping_suggestions: [
+                "Sometimes taking a few deep breaths can help. Would you like to try that?",
+                "Have you considered writing down your thoughts? Journaling can sometimes help.",
+                "Going for a short walk or getting some fresh air might help clear your mind.",
+                "Talking to someone you trust can make a big difference.",
+                "Remember to be kind to yourself during difficult times."
+            ],
+            positive_responses: [
+                "I'm so glad to hear that! That's wonderful.",
+                "That's great! It sounds like things are looking up.",
+                "I'm happy you're feeling better. Keep taking care of yourself!"
+            ],
+            crisis_resources: [
+                "If you're experiencing a crisis, please reach out to a mental health professional or crisis helpline. You deserve immediate support.",
+                "Your safety is the most important thing. If you're in danger, please contact emergency services or a crisis hotline."
+            ]
+        };
+
+        const keywords = {
+            distress: ["sad", "depressed", "hopeless", "alone", "hurt", "pain", "crying", "terrible", "awful"],
+            anxiety: ["anxious", "worried", "scared", "nervous", "panic", "stress", "overwhelmed", "afraid"],
+            anger: ["angry", "mad", "frustrated", "annoyed", "irritated", "furious"],
+            positive: ["good", "great", "happy", "better", "fine", "okay", "well"],
+            crisis: ["kill", "die", "suicide", "hurt myself", "end it", "give up"]
+        };
+
+        // State management
+        let conversationHistory = [];
+        let messageCount = 0;
+
+        // DOM elements
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendButton = document.getElementById('sendButton');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        // Helper function to get current time
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Helper function to get random item from array
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        // Add message to chat
+        function addMessage(content, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = sender === 'bot' ? '🤍' : '👤';
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+            bubble.textContent = content;
+
+            const time = document.createElement('div');
+            time.className = 'message-time';
+            time.textContent = getCurrentTime();
+
+            contentDiv.appendChild(bubble);
+            contentDiv.appendChild(time);
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(contentDiv);
+
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+
+            // Store in conversation history
+            conversationHistory.push({ sender, content, time: getCurrentTime() });
+        }
+
+        // Scroll to bottom of chat
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            typingIndicator.classList.remove('hidden');
+            scrollToBottom();
+        }
+
+        // Hide typing indicator
+        function hideTypingIndicator() {
+            typingIndicator.classList.add('hidden');
+        }
+
+        // Detect sentiment from user message
+        function detectSentiment(message) {
+            const lowerMessage = message.toLowerCase();
+
+            // Check for crisis keywords first
+            if (keywords.crisis.some(word => lowerMessage.includes(word))) {
+                return 'crisis';
+            }
+
+            // Check other sentiments
+            if (keywords.distress.some(word => lowerMessage.includes(word))) {
+                return 'distress';
+            }
+            if (keywords.anxiety.some(word => lowerMessage.includes(word))) {
+                return 'anxiety';
+            }
+            if (keywords.anger.some(word => lowerMessage.includes(word))) {
+                return 'anger';
+            }
+            if (keywords.positive.some(word => lowerMessage.includes(word))) {
+                return 'positive';
+            }
+
+            return 'neutral';
+        }
+
+        // Generate bot response based on sentiment
+        function generateBotResponse(userMessage, sentiment) {
+            messageCount++;
+
+            let response = '';
+
+            // Handle different sentiments
+            switch (sentiment) {
+                case 'crisis':
+                    response = getRandomItem(botData.crisis_resources);
+                    break;
+
+                case 'distress':
+                    if (messageCount === 1) {
+                        response = getRandomItem(botData.empathetic_acknowledgments);
+                    } else {
+                        const responses = [
+                            ...botData.empathetic_acknowledgments,
+                            ...botData.supportive_statements,
+                            ...botData.coping_suggestions
+                        ];
+                        response = getRandomItem(responses);
+                    }
+                    break;
+
+                case 'anxiety':
+                    if (messageCount === 1) {
+                        response = getRandomItem(botData.empathetic_acknowledgments);
+                    } else {
+                        const responses = [
+                            "I can hear that you're feeling anxious. That must be really uncomfortable.",
+                            "Anxiety can be overwhelming. Remember to take deep breaths.",
+                            ...botData.coping_suggestions
+                        ];
+                        response = getRandomItem(responses);
+                    }
+                    break;
+
+                case 'anger':
+                    if (messageCount === 1) {
+                        response = getRandomItem(botData.empathetic_acknowledgments);
+                    } else {
+                        const responses = [
+                            "It's completely valid to feel frustrated. Your emotions are real.",
+                            "Sometimes anger is masking other feelings. Would you like to explore what's underneath?",
+                            ...botData.supportive_statements
+                        ];
+                        response = getRandomItem(responses);
+                    }
+                    break;
+
+                case 'positive':
+                    response = getRandomItem(botData.positive_responses);
+                    break;
+
+                default:
+                    if (messageCount === 1) {
+                        response = getRandomItem(botData.empathetic_acknowledgments);
+                    } else if (messageCount % 3 === 0) {
+                        response = getRandomItem(botData.supportive_statements);
+                    } else {
+                        response = getRandomItem(botData.follow_up_questions);
+                    }
+            }
+
+            return response;
+        }
+
+        // Handle sending message
+        function sendMessage() {
+            const message = chatInput.value.trim();
+
+            if (message === '') return;
+
+            // Add user message
+            addMessage(message, 'user');
+            chatInput.value = '';
+            adjustTextareaHeight();
+
+            // Disable input while bot is responding
+            chatInput.disabled = true;
+            sendButton.disabled = true;
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Detect sentiment
+            const sentiment = detectSentiment(message);
+
+            // Generate and send bot response after delay
+            setTimeout(() => {
+                hideTypingIndicator();
+                const botResponse = generateBotResponse(message, sentiment);
+                addMessage(botResponse, 'bot');
+
+                // Re-enable input
+                chatInput.disabled = false;
+                sendButton.disabled = false;
+                chatInput.focus();
+            }, 1200 + Math.random() * 800); // Random delay between 1.2-2 seconds
+        }
+
+        // Auto-resize textarea
+        function adjustTextareaHeight() {
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
+        }
+
+        // Event listeners
+        sendButton.addEventListener('click', sendMessage);
+
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        chatInput.addEventListener('input', adjustTextareaHeight);
+
+        // Initialize with greeting
+        function initializeChat() {
+            setTimeout(() => {
+                const greeting = getRandomItem(botData.greetings);
+                addMessage(greeting, 'bot');
+            }, 500);
+        }
+
+        // Start the chat
+        initializeChat();
+    </script>
+</body>
+</html>
